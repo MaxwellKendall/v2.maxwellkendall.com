@@ -3,6 +3,7 @@
 // main as a single commit, so repeated preview edits never reach main's history.
 import matter from 'gray-matter';
 import { getBlogPosts, POSTS_DIRECTORY } from '../blog-utils';
+import { postUrl } from '../site';
 import { buildPost, newPostPath, PostInput } from './posts';
 import {
   MAIN_BRANCH,
@@ -19,12 +20,6 @@ import {
 const PREVIEW_POLL_MS = 5_000;
 
 export const branchFor = (slug: string) => `post/${slug}`;
-
-export const siteUrl = () =>
-  process.env.NEXT_PUBLIC_BASE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
 
 // Posts as of the current deployment
 export const findPost = (slug: string) =>
@@ -130,7 +125,7 @@ export async function publishPost(slug: string) {
   });
   await deleteBranch(branch);
 
-  return { slug, filePath, url: `${siteUrl()}/blog/${slug}` };
+  return { slug, filePath, url: postUrl(slug) };
 }
 
 export async function discardPreview(slug: string) {

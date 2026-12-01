@@ -3,8 +3,23 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { format, parseISO } from 'date-fns';
 import { kebabCase } from 'lodash';
-import { getPostBySlug } from '../../../lib/blog-utils';
+import { describePost, getPostBySlug } from '../../../lib/blog-utils';
+import {
+  AUTHOR,
+  SITE_NAME,
+  SITE_URL,
+  isUnlisted,
+  postMarkdownUrl,
+  postUrl,
+} from '../../../lib/site';
 import Markdown from '../../components/Markdown';
+import JsonLd from '../../components/JsonLd';
+
+const ogImageUrl = (title: string) => {
+  const url = new URL(`${SITE_URL}/api/og`);
+  url.searchParams.append('title', title);
+  return url.toString();
+};
 
 export default async function BlogPost({
   params,
@@ -25,6 +40,21 @@ export default async function BlogPost({
 
   return (
     <article>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: frontmatter.title,
+          description: describePost(frontmatter, content),
+          datePublished: frontmatter.date,
+          url: postUrl(frontmatter.slug),
+          mainEntityOfPage: postUrl(frontmatter.slug),
+          image: ogImageUrl(frontmatter.title),
+          keywords: tags.join(', ') || undefined,
+          author: { '@type': 'Person', ...AUTHOR },
+          publisher: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+        }}
+      />
       <Link href="/" className="text-sm text-subtle hover:text-foreground">
         ← All writing
       </Link>
@@ -65,32 +95,35 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return {};
-  const { post: frontmatter } = post;
-
-  // Create the OG image URL
-  // Preview deployments and local dev may not set NEXT_PUBLIC_BASE_URL
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000');
-  const ogImage = new URL(`${baseUrl}/api/og`);
-  ogImage.searchParams.append('title', frontmatter.title);
+  const { post: frontmatter, content } = post;
+  const description = describePost(frontmatter, content);
+  const url = postUrl(frontmatter.slug);
+  const image = { url: ogImageUrl(frontmatter.title), width: 1200, height: 630 };
 
   return {
     title: frontmatter.title,
+    description,
+    alternates: {
+      canonical: url,
+      types: { 'text/markdown': postMarkdownUrl(frontmatter.slug) },
+    },
+    // Drafts and private notes load by URL but stay out of indexes
+    robots: isUnlisted(frontmatter.tags) ? { index: false, follow: false } : undefined,
     openGraph: {
-      images: [
-        {
-          url: ogImage.toString(),
-          width: 1200,
-          height: 630,
-        },
-      ],
+      type: 'article',
+      url,
+      title: frontmatter.title,
+      description,
+      publishedTime: frontmatter.date,
+      authors: [AUTHOR.url],
+      tags: frontmatter.tags.filter((tag) => tag !== 'public'),
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
-      images: [ogImage.toString()],
+      title: frontmatter.title,
+      description,
+      images: [image.url],
     },
   };
 }

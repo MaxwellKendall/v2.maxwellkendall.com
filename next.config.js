@@ -14,6 +14,14 @@ const nextConfig = {
     '/blog/[slug]': ['./src/blog-posts/**/*.md'],
     '/api/mcp': ['./src/blog-posts/**/*.md'],
   },
+  async rewrites() {
+    return {
+      // Runs before /blog/[slug] would claim "<slug>.md" as a slug
+      beforeFiles: [
+        { source: '/blog/:slug([^/]+)\\.md', destination: '/blog-md/:slug' },
+      ],
+    };
+  },
 };
 
 module.exports = nextConfig;

@@ -4,7 +4,10 @@ import path from 'path';
 import fs from 'fs/promises';
 import Markdown from '../components/Markdown';
 
-export const metadata = { title: 'About' };
+export const metadata = {
+  title: 'About',
+  alternates: { canonical: '/about' },
+};
 
 // Company logos sit inside headings, so render them inline at a fixed size
 const aboutComponents: Components = {

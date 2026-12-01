@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { kebabCase } from 'lodash';
+import { isUnlisted } from './site';
 
 export const POSTS_DIRECTORY = 'src/blog-posts';
 
@@ -26,10 +27,14 @@ const IMAGE_FILE_EXTENSIONS = [
   '.bmp',
 ];
 
+// Frontmatter tags are a comma-separated string, e.g. "public, aws"
+const parseTags = (raw: unknown): string[] =>
+  typeof raw === 'string' ? raw.split(',').map(kebabCase).filter(Boolean) : [];
+
 const parseFile = (filePath: string) => {
   const fileContents = fs.readFileSync(filePath, 'utf8');
   const { data: frontmatter, content } = matter(fileContents);
-  const tags = frontmatter.tags?.split(',')?.map(kebabCase) || [];
+  const tags = parseTags(frontmatter.tags);
   if (!frontmatter.slug) {
     const fileSlug = filePath.split('/').pop() || '';
     frontmatter.slug = parseSlugFromFile(fileSlug, frontmatter.title);
@@ -81,6 +86,18 @@ export function getBlogPosts(): BlogPostCard[] {
   );
 }
 
+// Posts readers and crawlers should see: no drafts or private notes
+export const getPublishedPosts = (): BlogPostCard[] =>
+  getBlogPosts().filter((post) => !isUnlisted(post.tags));
+
+// A post's Markdown body, without frontmatter
+export const readPostContent = (post: BlogPostCard): string =>
+  post.path ? matter(fs.readFileSync(post.path, 'utf8')).content : '';
+
+// The frontmatter description, or an excerpt when a post has none
+export const describePost = (post: BlogPostCard, content?: string): string =>
+  post.description?.trim() || getExcerpt(content ?? readPostContent(post));
+
 export interface Post {
   post: BlogPostCard;
   content: string;
@@ -120,6 +137,24 @@ function findPostInDirectory(dir: string, rawSlug: string): string | null {
   return null;
 }
 
+const EXCERPT_LENGTH = 160;
+
+// Plain-text summary for posts without a description, at a word boundary
+export function getExcerpt(markdown: string, length = EXCERPT_LENGTH): string {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`~|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= length) return text;
+  const cut = text.slice(0, length + 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:]+$/, '')}…`;
+}
+
 const WORDS_PER_MINUTE = 200; // average per ai
 
 export function getReadingTime(content: string): string {
@@ -139,7 +174,7 @@ export function getPostBySlug(slug: string): Promise<Post | null> {
 
   const fileContents = fs.readFileSync(filePath, 'utf8');
   const { data: frontmatter, content } = matter(fileContents);
-  const tags = frontmatter.tags.split(',');
+  const tags = parseTags(frontmatter.tags);
 
   return Promise.resolve({
     post: {

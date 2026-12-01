@@ -5,15 +5,15 @@ import Link from 'next/link';
 import type { BlogPostCard } from '../page';
 import { format } from 'date-fns';
 import { countBy, groupBy } from 'lodash';
+import { isUnlisted } from '@/lib/site';
 
-const EXCLUDED_TAGS = ['private', 'draft'];
 const HIDDEN_TAGS = ['public'];
 const TOPIC_LIMIT = 10;
 
 export const getFilteredPosts = (searchTerm: string, posts: BlogPostCard[]) => {
   const searchLower = searchTerm.toLowerCase();
   return posts
-    .filter((p) => !EXCLUDED_TAGS.some((t) => p.tags.includes(t)))
+    .filter((p) => !isUnlisted(p.tags))
     .filter(
       (post) =>
         post.title.toLowerCase().includes(searchLower) ||

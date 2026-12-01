@@ -2,6 +2,12 @@ import './globals.css';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
+import {
+  RSS_ALTERNATE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const jetbrainsMono = JetBrains_Mono({
@@ -10,12 +16,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Maxwell Kendall',
-    template: '%s · Maxwell Kendall',
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    'Writing by Maxwell Kendall, a staff software engineer, on algorithms, architecture, and building software with other people.',
+  description: SITE_DESCRIPTION,
+  alternates: { types: RSS_ALTERNATE },
+  openGraph: {
+    siteName: SITE_NAME,
+    type: 'website',
+    locale: 'en_US',
+  },
   icons: {
     icon: '/favicon.svg',
     apple: '/favicon.svg',
