@@ -93,8 +93,7 @@ This part mattered most. Prompt changes went from "ask a developer" to "publish,
 
 **The 5/5 run that wasn't.**
 
-- A prompt change scored a perfect 5 on intent, tool use and relevance. I was ready to call myself a prompt engineer.
-- The same run scored **92% on citation validity**. About 1 citation in 12 pointed at something the agent never retrieved.
+- A prompt change scored 5 out of 5 on intent, tool use and relevance, but only **92% on citation validity**. About 1 citation in 12 pointed at something the agent never retrieved.
 - No human review would catch that. Reviewers see footnotes and move on. Nobody opens every source.
 
 **The boring fix that worked.**
