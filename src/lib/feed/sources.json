@@ -1,0 +1,11 @@
+[
+  { "name": "3Blue1Brown", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw" },
+  { "name": "Paul Graham", "url": "http://www.aaronsw.com/2002/feeds/pgessays.rss" },
+  { "name": "Veritasium", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA" },
+  { "name": "Farnam Street", "url": "https://fs.blog/feed/" },
+  { "name": "Computerphile", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA" },
+  { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/" },
+  { "name": "Kurzgesagt", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsXVk37bltHxD1rDPwtNM8Q" },
+  { "name": "James Clear", "url": "https://jamesclear.com/feed" },
+  { "name": "Andrew Huberman", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2D2CMWXMOVWx7giW1n3LIg" }
+]

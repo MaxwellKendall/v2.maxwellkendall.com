@@ -12,7 +12,15 @@ const PENDING_TTL = '10m';
 
 export const SCOPE = 'blog';
 
-type TokenType = 'client' | 'pending' | 'consent' | 'code' | 'access' | 'refresh';
+type TokenType =
+  | 'client'
+  | 'pending'
+  | 'consent'
+  | 'code'
+  | 'access'
+  | 'refresh'
+  | 'feed-login'
+  | 'feed-owner';
 
 export interface ClientClaims {
   redirect_uris: string[];
