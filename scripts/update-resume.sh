@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 # Pushes an updated resume PDF to the S3 bucket resume.maxwellkendall.com serves from.
 #
-# Source of truth is this Google Doc (export manually as PDF before running):
-# https://docs.google.com/document/d/1cbsJraw4UAU6v2vMiuYhmSRUzKWQUXuOgBNpJg6S0oQ/edit
-# (File > Download > PDF Document)
+# Source of truth is resume/resume.html. Edit it, then:
+#   npm run build-resume    # renders resume/maxwell_kendall_resume.pdf
+#   npm run update-resume   # uploads it
 #
 # Usage:
 #   scripts/update-resume.sh [path/to/resume.pdf]
 #
-# With no argument, uses the most recently downloaded PDF in ~/Downloads
-# whose name contains "resume" (case-insensitive).
+# With no argument, uses resume/maxwell_kendall_resume.pdf from this repo.
 
 set -euo pipefail
 
@@ -19,12 +18,11 @@ CLOUDFRONT_DISTRIBUTION_ID="E29NA9UXA1LGB4"
 pdf_path="${1:-}"
 
 if [[ -z "$pdf_path" ]]; then
-  pdf_path=$(find ~/Downloads -maxdepth 1 -iname "*resume*.pdf" -print0 \
-    | xargs -0 ls -t 2>/dev/null | head -n 1)
+  pdf_path="$(cd "$(dirname "$0")/.." && pwd)/resume/maxwell_kendall_resume.pdf"
 fi
 
 if [[ -z "$pdf_path" || ! -f "$pdf_path" ]]; then
-  echo "No resume PDF found. Pass a path explicitly:" >&2
+  echo "No resume PDF found. Run 'npm run build-resume' first, or pass a path:" >&2
   echo "  scripts/update-resume.sh ~/Downloads/your-resume.pdf" >&2
   exit 1
 fi
