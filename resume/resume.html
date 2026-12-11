@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maxwell Kendall · Resume</title>
+<!--
+  Source of truth for the resume PDF.
+  Build:   npm run build-resume   (writes resume/maxwell_kendall_resume.pdf)
+  Publish: npm run update-resume  (uploads that PDF to resume.maxwellkendall.com)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.42in 0.55in; }
+  :root {
+    --ink: #1c1f24;
+    --muted: #5d6570;
+    --rule: #d9dde2;
+    --accent: #1f5f8b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.36;
+    color: var(--ink);
+  }
+  @media screen {
+    body { background: #eef0f2; }
+    .page { width: 8.5in; min-height: 11in; margin: 24px auto; padding: 0.5in 0.6in; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+  }
+  a { color: inherit; text-decoration: none; }
+  a.inline { color: var(--accent); }
+  strong { font-weight: 600; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 25pt; line-height: 1; letter-spacing: -0.01em; }
+  .title { margin-top: 5px; font-size: 10.5pt; font-weight: 500; color: var(--accent); letter-spacing: 0.01em; }
+  .contact { text-align: right; font-size: 8.8pt; color: var(--muted); line-height: 1.55; }
+  .contact a { color: var(--ink); }
+
+  section { margin-top: 10px; }
+  h2 {
+    font-size: 8.2pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); padding-bottom: 3px; margin-bottom: 6px; border-bottom: 1px solid var(--rule);
+  }
+  .summary { color: var(--ink); }
+
+  .skills { display: grid; grid-template-columns: 9.5em 1fr; row-gap: 3px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink); }
+
+  .company { margin-top: 8px; break-inside: avoid; }
+  .company:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .company-name { font-size: 10.5pt; font-weight: 700; }
+  .dates { font-size: 8.6pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .role { margin-top: 4px; break-inside: avoid; }
+  .role-title { font-weight: 600; font-style: normal; }
+  .role .dates { font-size: 8.4pt; }
+
+  ul { list-style: none; margin-top: 2px; }
+  li { position: relative; padding-left: 12px; margin-top: 1px; }
+  li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>Maxwell Kendall</h1>
+    <div class="title">Staff Software Engineer</div>
+  </div>
+  <div class="contact">
+    <a href="mailto:maxwellnkendall@gmail.com">maxwellnkendall@gmail.com</a><br>
+    <a href="https://maxwellkendall.com">maxwellkendall.com</a> · <a href="https://linktr.ee/maxwellkendall">linktr.ee/maxwellkendall</a><br>
+    Eastern Time (EST)
+  </div>
+</header>
+
+<section>
+  <p class="summary">Product-focused software engineer with <strong>9+ years of experience</strong> delivering scalable, measurable, and testable production applications across the full stack (client, server, worker, render engine), with a strong commitment to humility, growth, mentorship, and team success.</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Programming</dt>
+    <dd>Node, TypeScript, React, WebSockets, async workloads, AI agents and evaluation</dd>
+    <dt>Communication</dt>
+    <dd>Asynchronous, cross-functional communication, roadmap refinement and estimation, RFC authorship, internal documentation, code review, mentorship</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="company">
+    <div class="row"><a class="company-name" href="https://mural.co/">Mural</a><span class="dates">06/2021 – Present</span></div>
+
+    <div class="role">
+      <div class="row"><span class="role-title">Staff Software Engineer</span><span class="dates">09/2023 – Present</span></div>
+      <ul>
+        <li>Architected an <strong>AI workflow</strong> supporting Fortune 100 clients, including Coca-Cola, combining proprietary data sources with real-time web search to generate account research.</li>
+        <li>Designed an <strong>evaluation harness</strong> enabling non-technical users to rapidly iterate on prompts with confidence against regressions, scoring tool-calling accuracy, relevance, prompt adherence, and other dimensions.</li>
+        <li>Built an <strong>AI agent</strong> with custom tool calling and MCP integration.</li>
+        <li>Shipped <a class="inline" href="https://support.mural.co/s/article/Profile-cards">Profile Cards</a>, the company’s first paid/premium widget and the first new widget added to the render engine in several years. Its technical documentation became the template for 3 widgets shipped the following year, <strong>accelerating delivery company-wide</strong>.</li>
+        <li>Mentored and shared knowledge with engineers across the company, contributing to a strong engineering culture.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="row"><span class="role-title">Senior Software Engineer</span><span class="dates">06/2021 – 08/2023</span></div>
+      <ul>
+        <li>Led, monitored, and supported the <a class="inline" href="https://www.uctoday.com/collaboration/theta-lake-launches-first-compliance-solution-for-mural/"><strong>Theta Lake integration</strong></a>, unlocking data archiving for customers in our ICP: <strong>$2M+ ARR</strong>.</li>
+        <li>Developed, monitored, and supported <strong>Data Residency</strong>, capturing <strong>$10M+ ARR</strong>.</li>
+        <li>Developed <strong>BYOK</strong> and <strong>eDiscovery</strong> features, each projecting <strong>$4M+ ARR</strong>.</li>
+        <li>Developed <strong>Canvas Widget Reactions</strong>, with a confirmed <strong>2x engagement</strong> lift overnight from UX enhancements, tracked through new Databricks + Tableau dashboards.</li>
+        <li>Led the <strong>Data Deletion</strong> project, protecting against litigation from churned customers.</li>
+        <li>Authored <strong>RFCs and internal documentation</strong> informing executive-level roadmap assessments and VP of Engineering process improvements.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="row"><a class="company-name" href="https://www.boozallen.com/">Booz Allen Hamilton</a><span class="dates">06/2015 – 05/2021</span></div>
+
+    <div class="role">
+      <div class="row"><span class="role-title">Lead Full Stack Developer, <a class="inline" href="https://usaspending.gov">USAspending.gov</a></span><span class="dates">01/2021 – 05/2021</span></div>
+      <ul>
+        <li>Led the <strong>home page redesign</strong> during the traffic spike from COVID spending.</li>
+        <li>Led <strong>SEO improvements</strong> for a single-page app, using AWS Lambda to surface <strong>300K+ previously unindexed pages</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="row"><span class="role-title">Full Stack Developer, <a class="inline" href="https://recreation.gov">Recreation.gov</a> + <a class="inline" href="https://usaspending.gov">USAspending.gov</a></span><span class="dates">02/2017 – 01/2021</span></div>
+      <ul>
+        <li>Led creation of a <strong>UI component library</strong> using Storybook, React, and webpack.</li>
+        <li>Developed many features using AWS, Redux, React, d3.js, Jest, Mocha, React Testing Library, Go, PostgreSQL, and Python.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="row"><span class="role-title">Production Operations Analyst</span><span class="dates">06/2015 – 02/2017</span></div>
+      <ul>
+        <li>Collaborated with DBAs, Linux admins, and internal stakeholders to support a mission-critical web application for the Department of Veterans Affairs, troubleshooting regressions in SQL alongside software engineers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="company">
+    <div class="row"><a class="company-name" href="https://www.benefitfocus.com/">Benefitfocus</a><span class="dates">06/2014 – 05/2015</span></div>
+    <div class="role">
+      <div class="row"><span class="role-title">Application Analyst</span></div>
+      <ul>
+        <li>Tier I and II support for users of a SaaS product with technical issues.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Education &amp; Teaching</h2>
+  <div class="row"><span><strong>B.A., English</strong> · Coastal Carolina University</span></div>
+  <div class="role">
+    <div class="row"><span><strong>Instructor and Mentor</strong> · Great Learning Full Stack Development Course</span></div>
+    <ul>
+      <li>Recorded curriculum on MongoDB, Node, Express, JavaScript, Mocha, and CSS, and lectured and mentored students in a weekly live webinar.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
