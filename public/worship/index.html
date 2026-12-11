@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lord's Day worship archive</title>
+<meta name="claude:search" content="A searchable archive of Lord's Day orders of worship: calls to worship, confessions, assurances of pardon, readings, hymns, sermons and benedictions. Browse by book and chapter of the Bible, by month and year, by Sunday, by hymn or by sermon series, or search any text, passage or title and filter by element of worship. Results show how a passage was used and can be read as cards or as a drill-down list of citations, sorted by least recently used for planning, with copy buttons for any element or a whole order of worship. Set like a printed church bulletin: Garamond capitals in deep slate navy on white, with a small red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151b);--ink:light-dark(#1b2836,#e7ecf1);--mute:light-dark(#66727f,#9ba7b3);
+--line:light-dark(#e4e7ea,#26303b);--tile:light-dark(#f2f4f6,#18202a);
+--claret:light-dark(#253b53,#172636);--claret2:light-dark(#34506d,#2c4560);--on:#ffffff;--onm:#c6cfd9;
+--gold:light-dark(#9f2920,#de7468);--serif:"EB Garamond",Garamond,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+header{background:var(--claret);color:var(--on)}
+header .wrap{padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(18px,3vw,30px)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font:400 clamp(30px,4.8vw,48px)/1.05 var(--serif);margin:0;letter-spacing:.06em;text-transform:uppercase}
+h1 a{text-decoration:none}
+.sub{color:var(--onm);margin:8px 0 0;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;color:var(--onm);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--on)}
+nav a[aria-current=page]{background:var(--claret2);color:var(--on)}
+.search{margin-top:clamp(18px,3vw,28px);position:relative}
+.search input{width:100%;font:400 clamp(19px,2.4vw,24px)/1.2 var(--serif);padding:16px 52px 16px 20px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);min-height:58px}
+.search input::placeholder{color:var(--mute)}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;width:44px;height:44px;cursor:pointer;color:var(--mute);font-size:24px;display:none}
+.search.has button{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px));padding-right:16px}.chip{flex:none}}
+.chip{border:1px solid rgba(255,255,255,.28);background:transparent;color:var(--on);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:600}
+.chip span{color:var(--onm);font-weight:400;margin-left:6px}
+.chip[aria-pressed=true]{background:var(--on);color:var(--claret);border-color:var(--on)}
+.chip[aria-pressed=true] span{color:var(--claret2)}
+.hint{color:var(--onm);font-size:14px;margin:10px 0 0}
+
+main{padding-block:clamp(24px,4vw,48px)}
+h2{font:400 clamp(24px,3vw,32px)/1.15 var(--serif);margin:0 0 6px;letter-spacing:.07em;text-transform:uppercase}
+h3{font:600 22px/1.2 var(--serif);margin:0}
+.lede{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.row{border-bottom:1px solid var(--ink);padding-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+.count{color:var(--mute)}
+.sec{margin-top:44px}
+
+.canon{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.testament{font:600 15px var(--sans);color:var(--mute);margin:26px 0 10px}
+.bk{display:flex;flex-direction:column;justify-content:space-between;min-height:74px;padding:10px 11px;border-radius:10px;text-decoration:none;background:var(--tile);color:var(--ink);line-height:1.2}
+.bk b{font:500 17px/1.15 var(--serif)}
+.bk small{font-size:13px;opacity:.8}
+.bk.hot{color:var(--on)}
+.bk.none{opacity:.45}
+.bk:hover{outline:2px solid var(--gold)}
+
+.recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sun{display:block;text-decoration:none;border-top:3px solid var(--claret2);padding:12px 0 4px}
+.sun time{font:600 14px var(--sans);color:var(--gold)}
+.sun b{display:block;font:500 20px/1.2 var(--serif);margin-top:4px}
+.sun small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mute)}
+.meta .ty{color:var(--gold);font-weight:700}
+.meta a{text-decoration:none}.meta a:hover{text-decoration:underline}
+.ref{font:500 23px/1.2 var(--serif);margin:2px 0 0}
+.ttl{font:italic 400 21px/1.25 var(--serif);margin:0}
+.who{font-size:14px;color:var(--mute)}
+.tx{font:400 17.5px/1.5 var(--serif);margin:4px 0 0;max-width:68ch}
+.tx p{margin:0 0 6px}
+.tx .c{font-weight:600}
+.tx .c::before{content:"";display:inline-block;width:3px;height:.9em;background:var(--gold);margin-right:8px;vertical-align:-1px}
+.clip{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.more{align-self:start;border:0;background:none;color:var(--gold);font-weight:700;padding:8px 0;cursor:pointer;min-height:40px}
+.btn{border:1px solid var(--line);background:var(--tile);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--gold)}
+.center{text-align:center;margin-top:24px}
+mark{background:color-mix(in srgb,var(--claret2) 20%,transparent);color:inherit;border-radius:2px}
+
+.chap{display:flex;align-items:end;gap:3px;height:120px;margin:8px 0 6px;overflow-x:auto;padding-bottom:2px}
+.chap button{flex:1 0 14px;max-width:40px;border:0;padding:0;background:none;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:end}
+.chap i{display:block;background:var(--claret2);border-radius:3px 3px 0 0;min-height:2px}
+.chap button[aria-pressed=true] i{background:var(--gold)}
+.chap button:hover i{background:var(--gold)}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-bottom:18px}
+
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+.svc h3{font:400 24px/1.1 var(--serif);letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid var(--claret2);padding-bottom:8px;margin-bottom:6px}
+.svc h3 small{font:400 16px var(--sans);color:var(--mute);margin-left:10px}
+.el{padding:14px 0;border-bottom:1px solid var(--line)}
+.el .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:600 15px var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.el .h .r{text-transform:none;letter-spacing:0;font-family:var(--sans)}
+.el .h .r>span{font-weight:400;color:var(--mute)}
+.el .ref{font-size:20px}
+.el .ttl{font-size:19px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:0 0 26px;flex-wrap:wrap}
+
+.years{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.yr h3{font:400 28px var(--serif);letter-spacing:.07em;margin:30px 0 8px}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.sl:hover b{text-decoration:underline}
+.sl time{font-weight:600;color:var(--gold)}
+.sl b{font:500 18px/1.25 var(--serif)}
+.sl small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:640px){.sl{grid-template-columns:minmax(0,1fr)}}
+
+.hy{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,30%) 3em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hy button{all:unset;cursor:pointer;font:500 19px/1.25 var(--serif)}
+.hy button:focus-visible{outline:2px solid var(--gold)}
+.hy small{display:block;font:400 14px var(--sans);color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--claret2)}
+.hy .n{text-align:right;font-weight:700}
+.dates{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.dates a{font-size:14px;padding:6px 10px;border-radius:999px;background:var(--tile);text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input,.tools select{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px}
+.tools input{flex:1 1 240px}
+
+.ser{margin-bottom:30px}
+.ser h3{font:500 26px/1.15 var(--serif)}
+.ser .note{color:var(--mute);margin:2px 0 8px}
+.sr{display:grid;grid-template-columns:2.5em 7em minmax(0,1fr) auto;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.sr .no{color:var(--mute);text-align:right}
+.sr time{color:var(--gold);font-weight:600;font-size:15px}
+.sr b{font:500 18px/1.25 var(--serif)}
+.sr span{color:var(--mute);font-size:15px}
+@media(max-width:640px){.sr{grid-template-columns:2em minmax(0,1fr)}.sr time,.sr span{grid-column:2}}
+
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.used{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.used>span{color:var(--mute);font-size:15px;margin-right:2px}
+.ut{border:1px solid var(--line);background:var(--tile);border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer;font-size:15px}
+.ut b{color:var(--gold);margin-left:6px}
+.ut[aria-pressed=true]{background:var(--claret);color:#fff;border-color:var(--claret)}.ut[aria-pressed=true] b{color:#fff}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.mode button{border:0;background:none;border-radius:999px;padding:6px 16px;min-height:38px;cursor:pointer;font-weight:600;color:var(--mute)}
+.mode button[aria-pressed=true]{background:var(--claret);color:#fff}
+.cg{margin-bottom:30px}
+.cg h3{font:400 21px/1.2 var(--serif);letter-spacing:.07em;text-transform:uppercase;margin:0 0 2px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.cg h3 small{font:400 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--mute);margin-left:8px}
+.ci{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto 1.2em;gap:4px 16px;align-items:baseline;width:100%;padding:12px 2px;border-bottom:1px solid var(--line)}
+.ci:hover b{text-decoration:underline}
+.ci:focus-visible{outline:2px solid var(--gold)}
+.ci b{font:500 19px/1.3 var(--serif)}
+.ci .x{font-weight:700;text-align:right}
+.ci small{color:var(--mute);font-size:14px}
+.ci i{font-style:normal;color:var(--mute);text-align:center}
+.uses{padding:8px 2px 20px;border-bottom:1px solid var(--line)}
+.uses .who{margin:0 0 4px}
+.uses .dates{margin-top:12px}
+@media(max-width:600px){.ci{grid-template-columns:minmax(0,1fr) auto 1.2em}.ci small{grid-column:1/-1;grid-row:2}}
+
+.copts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-4px 0 20px}
+.copts select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px}
+.copts label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.copts input{width:20px;height:20px;accent-color:var(--claret)}
+.cp{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 12px;min-height:32px;cursor:pointer;font:600 13px var(--sans);color:var(--mute);letter-spacing:0;text-transform:none}
+.cp:hover{color:var(--ink);border-color:var(--claret2)}
+.cp.ok{color:var(--gold);border-color:var(--gold)}
+.card .meta .cp{margin-left:auto}
+.el .h .r{display:inline-flex;gap:10px;align-items:center}
+.svc h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.svc h3 .cp{margin-left:auto;align-self:center}
+.stale{color:var(--gold);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:22px}
+.loading{padding:60px 0;color:var(--mute);font:italic 20px var(--serif)}
+.empty{padding:30px 0;color:var(--mute);font:italic 20px var(--serif)}
+@media(prefers-reduced-motion:no-preference){.bk,.card{transition:outline-color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1><a href="#browse">Lord's Day worship</a></h1>
+        <p class="sub" id="sub">An archive of the orders of worship, 2020 to today</p>
+      </div>
+      <nav id="nav">
+        <a href="#browse">Browse</a><a href="#sundays">Sundays</a><a href="#hymns">Hymns</a><a href="#sermons">Sermons</a>
+      </nav>
+    </div>
+    <div class="search" id="sbox">
+      <label for="q" hidden>Search the archive</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search a passage, phrase or title" >
+      <button id="clr" type="button" aria-label="Clear search">×</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main><div class="wrap" id="view"><p class="loading" id="load">Opening the archive…</p></div></main>
+<footer><div class="wrap">Compiled from the weekly Lord's Day bulletins. Hymn lyrics are not reproduced. Scripture quotations as printed in the bulletins.</div></footer>
+<script>
+{
+const T={call_to_worship:"Call to worship",reading_of_law:"Reading of the law",confession_of_sin:"Confession of sin",assurance_of_pardon:"Assurance of pardon",confession_of_faith:"Confession of faith",scripture_reading:"Scripture reading",sermon:"Sermon",hymn:"Hymns & psalms",prayer:"Prayer",lords_supper:"Lord's Supper",baptism:"Baptism",vows:"Vows",benediction:"Benediction",offering:"Offering",welcome:"Welcome",preparation:"Preparation",prelude:"Prelude",postlude:"Postlude",other:"Other"};
+const MAIN=["call_to_worship","reading_of_law","confession_of_sin","assurance_of_pardon","confession_of_faith","scripture_reading","sermon","hymn","prayer","lords_supper","baptism","benediction"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmt=d=>{const[y,m,dd]=d.split("-");return `${MON[+m-1]} ${+dd}, ${y}`};
+const short=d=>{const[y,m,dd]=d.split("-");return `${MON[+m-1].slice(0,3)} ${+dd}, ${y}`};
+const titleCase=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s(“"'-])([a-z])/g,(a,b,c)=>b+c.toUpperCase()).replace(/\b(Of|The|And|In|To|A|An|For|On|With|By|At)\b/g,w=>w.toLowerCase()).replace(/^./,c=>c.toUpperCase()):s;
+const label=(t,sub,head)=>{if(t==="hymn"){const h=titleCase((head||"").replace(/^THE\s+/,""));return h||"Hymn"}if(t==="other")return titleCase((head||"").replace(/^THE\s+/,""))||"Other";return T[t]||t};
+
+let D,books,byBook={},svcByDate={},dates=[],E=[];
+const st={q:"",types:new Set(),shown:30,chap:0,hq:"",pr:"",mode:"cites",allT:new Set(),cg:[],lastQ:"",csort:"most",old:false,cday:"",fy:"",fm:""};
+try{st.types=new Set(JSON.parse(localStorage.getItem("wa.types")||"[]"));st.mode=localStorage.getItem("wa.view")||"cites";st.csort=localStorage.getItem("wa.csort")||"most";st.old=localStorage.getItem("wa.old")==="1";st.fy=localStorage.getItem("wa.fy")||"";st.fm=localStorage.getItem("wa.fm")||""}catch(e){}
+const saveTypes=()=>{try{localStorage.setItem("wa.types",JSON.stringify([...st.types]))}catch(_){}};
+
+function prep(){
+  books=D.books;books.forEach(([o,n])=>byBook[o]=n);
+  D.services.forEach((s,i)=>{(svcByDate[s[0]]??=[]).push(i)});
+  dates=Object.keys(svcByDate).sort();
+  E=D.els.map((a,i)=>{const s=D.services[a[0]];const e={i,svc:a[0],date:s[0],kind:s[1],time:s[2],t:a[1],sub:a[2],head:a[3],leader:a[4],ref:a[5],title:a[6],num:a[7],text:a[8],refs:a[9],ser:a[10]||null,voices:a[11]||""};
+    e.hay=[label(e.t,e.sub,e.head),e.head,e.leader,e.ref,e.title,e.num&&("#"+e.num),e.text,e.ser&&e.ser.join(" "),e.date,fmt(e.date)].join(" ").toLowerCase();return e});
+  for(const s of D.services)s.els=[];
+  E.forEach(e=>D.services[e.svc].els.push(e));
+  $("#sub").textContent=`Orders of worship from ${dates.length} bulletins, ${dates[0].slice(0,4)} to ${dates.at(-1).slice(0,4)}`;
+}
+
+/* passages */
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+const ALIAS={songofsolomon:22,song:22,canticles:22,psalm:19,ps:19,psa:19,pss:19,jn:43,mt:40,mk:41,lk:42,rom:45,heb:58,rev:66,gen:1,ex:2,deut:5,isa:23,jer:24,ezek:26,dan:27,matt:40,phil:50,col:51,eph:49,gal:48};
+function findBook(s){const n=norm(s);if(!n||/^\d+$/.test(n))return 0;if(ALIAS[n])return ALIAS[n];
+  const hit=books.filter(([o,name])=>norm(name).startsWith(n));return hit.length?hit[0][0]:0}
+function parsePassage(q){
+  const m=q.trim().match(/^((?:[123]\s*)?[a-z][a-z .]*?)\.?\s*(\d+)?(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/i);if(!m)return null;
+  const b=findBook(m[1]);if(!b)return null;if(!m[2]&&norm(m[1]).length<3)return null;
+  const c=+m[2]||0,v1=+m[3]||0,v2=+m[4]||v1;
+  return {b,lo:c?c*1000+(v1||0):0,hi:c?c*1000+(v1?v2:999):999999,label:(b===19&&c?"Psalm":byBook[b])+(c?" "+c+(v1?":"+v1+(v2!==v1?"–"+v2:""):""):"")};
+}
+const hits=(e,p)=>e.refs.some(([b,c1,v1,c2,v2])=>b===p.b&&c1*1000+v1<=p.hi&&c2*1000+(v2||999)>=p.lo);
+
+/* rendering pieces */
+function voiced(text,q){
+  const words=q?q.toLowerCase().split(/\s+/).filter(w=>w.length>2&&!/^\d/.test(w)):[];
+  const hl=s=>{let h=esc(s);for(const w of words){h=h.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>")}return h};
+  return text.split("\n").map(l=>{const c=/^C:\s*/.test(l);return `<p${c?' class="c"':""}>${hl(l.replace(/^[LC]:\s*/,""))}</p>`}).join("");
+}
+function card(e,q){
+  const kind=e.kind==="evening"?"Evening":e.kind==="morning"?"Morning":churchDay(e.date).n;
+  let main="";
+  if(e.t==="sermon"){main=`${e.title?`<p class="ref">${esc(e.title)}</p>`:""}${e.ref?`<p class="ttl">${esc(e.ref)}</p>`:""}${e.ser&&e.ser[0]?`<p class="who">${esc(titleCase(e.ser[0]))}${e.ser[2]?`, sermon ${e.ser[2]}`:""}</p>`:""}`}
+  else if(e.t==="hymn"){main=`<p class="ref">${esc(e.title||"Untitled")}</p>${e.num?`<p class="who">Hymn ${esc(e.num)}</p>`:""}`}
+  else{main=`${e.ref?`<p class="ref">${esc(e.ref)}</p>`:""}${e.title?`<p class="ttl">${esc(e.title)}</p>`:""}`}
+  const tx=e.text&&e.t!=="hymn"&&e.t!=="sermon"?`<div class="tx${e.text.length>420?" clip":""}">${voiced(e.text,q)}</div>${e.text.length>420?'<button class="more" type="button">Read all</button>':""}`:"";
+  const who=[(e.t==="sermon"?e.ser&&e.ser[4]:e.leader)||e.leader,e.t==="sermon"&&e.ser&&e.ser[3]].filter(Boolean).join(", ");
+  return `<article class="card"><div class="meta"><span class="ty">${esc(label(e.t,e.sub,e.head))}</span><a href="#sunday-${e.date}">${short(e.date)}</a><span>${kind}</span>${cpBtn("e"+e.i,label(e.t,e.sub,e.head))}</div>${main}${who?`<p class="who">${esc(who)}</p>`:""}${tx}</article>`;
+}
+function listMore(arr,q,empty){
+  if(!arr.length)return `<p class="empty">${empty}</p>`;
+  return `<div class="list">${arr.slice(0,st.shown).map(e=>card(e,q)).join("")}</div>${arr.length>st.shown?`<p class="center"><button class="btn" id="more" type="button">Show ${Math.min(30,arr.length-st.shown)} more of ${arr.length-st.shown}</button></p>`:""}`;
+}
+
+function chips(){
+  const counts={};E.forEach(e=>counts[e.t]=(counts[e.t]||0)+1);
+  $("#chips").innerHTML=MAIN.filter(t=>counts[t]).map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${st.types.has(t)}">${esc(T[t])}<span>${counts[t]}</span></button>`).join("");
+}
+
+/* planning helpers */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now=new Date(),TODAY=ymd(now),YEAR_AGO=ymd(new Date(now.getFullYear()-1,now.getMonth(),now.getDate()));
+const ago=d=>{const[y,m,dd]=d.split("-").map(Number),days=Math.round((now-new Date(y,m-1,dd))/864e5);
+  return days<14?"this month":days<60?Math.round(days/7)+" weeks ago":days<730?Math.round(days/30.4)+" months ago":Math.floor(days/365)+" years ago"};
+function elText(e){
+  const head=(e.head||label(e.t,e.sub,e.head)).toUpperCase();
+  const who=(e.t==="sermon"&&e.ser&&e.ser[4])||e.leader;
+  const vs=(e.voices||"").split("|").map(x=>x.trim());
+  if(e.t==="hymn")return [head,[e.title,e.num&&"Hymn "+e.num].filter(Boolean).join(", ")].filter(Boolean).join("\n");
+  if(e.t==="sermon")return [head,e.ser&&e.ser[0]?titleCase(e.ser[0])+(e.ser[2]?", sermon "+e.ser[2]:""):"",e.title,e.ref,who].filter(Boolean).join("\n");
+  const lines=(e.text||"").split("\n").map(l=>/^C:\s*/.test(l)?(vs[1]||"People")+": "+l.replace(/^C:\s*/,""):/^L:\s*/.test(l)?(vs[0]||"Leader")+": "+l.replace(/^L:\s*/,""):l);
+  return [head+(who?" — "+who:""),e.ref,e.title,...lines].filter(Boolean).join("\n");
+}
+function svcText(s){return `${s[1]==="evening"?"EVENING WORSHIP":s[1]==="morning"?"MORNING WORSHIP":churchDay(s[0]).n.toUpperCase()} — ${fmt(s[0])}${s[2]?", "+s[2]:""}\n\n`+s.els.map(elText).join("\n\n")}
+const cpBtn=(k,what)=>`<button class="cp" type="button" data-cp="${k}" aria-label="Copy ${esc(what)}">Copy</button>`;
+
+/* church year */
+const D0=(y,m,d)=>new Date(y,m,d);
+const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return D0(y,mo-1,da)}
+const advent1=y=>{const n=D0(y,10,27);return addD(n,(7-n.getDay())%7)};
+const ORD=["","First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth"];
+const SEASONS=[["advent","Advent",4],["christmas","Christmas",2],["epiphany","Epiphany",7],["lent","Lent",5.5],["holyweek","Holy Week",1],["easter","Easter",7],["pentecost","Pentecost",2],["ordinary","After Pentecost",23]];
+const SN=Object.fromEntries(SEASONS.map(x=>[x[0],x[1]]));
+const cyCache={};
+function churchDay(ds){
+  if(cyCache[ds])return cyCache[ds];
+  const[y,m,d]=ds.split("-").map(Number),dt=D0(y,m-1,d),t=+dt,dd=(a,b)=>Math.round((a-b)/864e5);
+  const E0=easter(y),ash=addD(E0,-46),pent=addD(E0,49),a1=advent1(y),xmas=D0(y,11,25),epi=D0(y,0,6);
+  let r;
+  if(t>=+a1&&t<+xmas)r=m===12&&d===24&&dt.getDay()!==0?{s:"advent",n:"Christmas Eve",k:"christmas-eve"}:{s:"advent",n:`${ORD[Math.floor(dd(dt,a1)/7)+1]} Sunday of Advent`,k:"advent-"+(Math.floor(dd(dt,a1)/7)+1)};
+  else if(t>=+xmas||t<+epi)r=m===12&&d===25?{s:"christmas",n:"Christmas Day",k:"christmas-day"}:{s:"christmas",n:"Sunday after Christmas",k:"christmas-1"};
+  else if(t<+ash)r=t===+epi?{s:"epiphany",n:"Epiphany",k:"epiphany"}:{s:"epiphany",n:`${ORD[Math.ceil(dd(dt,epi)/7)]||"Later"} Sunday after Epiphany`,k:"epiphany-"+Math.ceil(dd(dt,epi)/7)};
+  else if(t<+addD(E0,-7))r=t===+ash?{s:"lent",n:"Ash Wednesday",k:"ash-wednesday"}:{s:"lent",n:`${ORD[Math.ceil(dd(dt,ash)/7)]} Sunday in Lent`,k:"lent-"+Math.ceil(dd(dt,ash)/7)};
+  else if(t<+E0){const b=dd(E0,dt);r=b===7?{s:"holyweek",n:"Palm Sunday",k:"palm-sunday"}:b===2?{s:"holyweek",n:"Good Friday",k:"good-friday"}:b===3?{s:"holyweek",n:"Maundy Thursday",k:"maundy-thursday"}:{s:"holyweek",n:"Holy Week",k:"holy-week"}}
+  else if(t<+pent){const w=dd(dt,E0)/7;r=w===0?{s:"easter",n:"Easter Sunday",k:"easter-day"}:{s:"easter",n:`${ORD[Math.floor(w)+1]} Sunday of Easter`,k:"easter-"+(Math.floor(w)+1)}}
+  else if(t<+addD(pent,7))r={s:"pentecost",n:"Pentecost",k:"pentecost"};
+  else if(t===+addD(pent,7))r={s:"pentecost",n:"Trinity Sunday",k:"trinity"};
+  else{const oct31=D0(y,9,31),ref=addD(oct31,-oct31.getDay());r=t===+ref?{s:"ordinary",n:"Reformation Sunday",k:"reformation"}:{s:"ordinary",n:`${Math.round(dd(dt,pent)/7)} weeks after Pentecost`,k:"after-"+Math.round(dd(dt,pent)/7)}}
+  r.cy=t>=+a1?`${y}–${String(y+1).slice(2)}`:`${y-1}–${String(y).slice(2)}`;
+  return cyCache[ds]=r;
+}
+/* month and year filter */
+const inDate=d=>(!st.fy||d.startsWith(st.fy))&&(!st.fm||d.slice(5,7)===st.fm);
+const dateLabel=()=>[st.fm?MON[+st.fm-1]:"",st.fy].filter(Boolean).join(" ");
+function dateFilter(){
+  const ys=[...new Set(dates.map(d=>d.slice(0,4)))].reverse();
+  return `<label for="fy">When</label><select id="fy"><option value="">Every year</option>${ys.map(y=>`<option${y===st.fy?" selected":""}>${y}</option>`).join("")}</select><select id="fm" aria-label="Month"><option value="">Every month</option>${MON.map((m,i)=>{const v=String(i+1).padStart(2,"0");return `<option value="${v}"${v===st.fm?" selected":""}>${m}</option>`}).join("")}</select>${st.fy||st.fm?'<button class="cp" type="button" id="fclr">Clear</button>':""}`;
+}
+
+/* views */
+function matchQuery(q,p){
+  if(p)return E.filter(e=>hits(e,p));
+  if(q){const ws=q.toLowerCase().replace(/[“”"]/g,"").split(/\s+/).filter(Boolean);return E.filter(e=>ws.every(w=>e.hay.includes(w)))}
+  return E.slice();
+}
+const typeOrder=t=>{const i=MAIN.indexOf(t);return i<0?99:i};
+function usedAs(base){
+  const c={};base.forEach(e=>c[e.t]=(c[e.t]||0)+1);
+  const ts=Object.keys(c).sort((a,b)=>typeOrder(a)-typeOrder(b)||c[b]-c[a]);
+  if(ts.length<2&&!st.types.size)return "";
+  return `<div class="used"><span>Used as</span>${ts.map(t=>`<button class="ut" type="button" data-ut="${t}" aria-pressed="${st.types.has(t)}">${esc(T[t]||t)}<b>${c[t]}</b></button>`).join("")}</div>`;
+}
+function modeSwitch(){return `<div class="mode" role="group" aria-label="Show results as"><button type="button" data-mode="cards" aria-pressed="${st.mode!=="cites"}">Cards</button><button type="button" data-mode="cites" aria-pressed="${st.mode==="cites"}">Citations</button></div>`}
+function citeKey(e){
+  if(e.t==="hymn")return "h:"+(hymnKey(e)||e.num||"");
+  if(e.t==="sermon")return "s:"+(e.title||e.ref).toLowerCase();
+  return "r:"+(e.ref||e.title||e.text.slice(0,80)).toLowerCase().replace(/\s+/g," ");
+}
+function cites(arr,q){
+  if(!arr.length)return `<p class="empty">Nothing found. Try a book and chapter, such as Psalm 103, or fewer words.</p>`;
+  const byT=new Map();
+  arr.forEach(e=>{if(!byT.has(e.t))byT.set(e.t,new Map());const g=byT.get(e.t),k=citeKey(e);if(!g.has(k))g.set(k,[]);g.get(k).push(e)});
+  st.cg=[];
+  return [...byT.entries()].sort((a,b)=>typeOrder(a[0])-typeOrder(b[0])).map(([t,g])=>{
+    let groups=[...g.values()].map(u=>u.sort((a,b)=>b.date.localeCompare(a.date)));
+    if(st.old)groups=groups.filter(u=>u[0].date<YEAR_AGO);
+    groups.sort(st.csort==="stale"?(a,b)=>a[0].date.localeCompare(b[0].date)||b.length-a.length:st.csort==="recent"?(a,b)=>b[0].date.localeCompare(a[0].date):(a,b)=>b.length-a.length||b[0].date.localeCompare(a[0].date));
+    if(!groups.length)return "";
+    const lim=st.allT.has(t)?groups.length:25;
+    return `<section class="cg"><h3>${esc(T[t]||t)}<small>${groups.length} ${groups.length===1?"citation":"citations"} · ${groups.reduce((n,u)=>n+u.length,0)} uses${st.old?" · none in the past 12 months":""}</small></h3>${groups.slice(0,lim).map(u=>{
+      const e=u[0],id=st.cg.push(u)-1;
+      const main=e.t==="hymn"?(e.title||"Untitled")+(e.num?` · Hymn ${e.num}`:""):e.t==="sermon"?(e.title||e.ref):(e.ref||e.title||(e.text.slice(0,90)+(e.text.length>90?"…":"")));
+      const sub=e.t==="sermon"?e.ref:e.ref&&e.title?e.title:"";
+      return `<button class="ci" type="button" data-ci="${id}" aria-expanded="false"><span><b>${esc(main)}</b>${sub?`<small> · ${esc(sub)}</small>`:""}</span><span class="x">${u.length}×</span><small${e.date<YEAR_AGO?' class="stale"':""}>last ${short(e.date)}, ${ago(e.date)}</small><i aria-hidden="true">+</i></button><div class="uses" id="ci${id}" hidden></div>`}).join("")}${groups.length>lim?`<p class="center"><button class="btn" type="button" data-allt="${t}">Show all ${groups.length}</button></p>`:""}</section>`}).join("")||`<p class="empty">Every citation here was used in the past 12 months.</p>`;
+}
+function useDetail(u,q){
+  const e=u[0];let body="";
+  if(e.t==="sermon")body=`${e.ser&&e.ser[0]?`<p class="who">${esc(titleCase(e.ser[0]))}${e.ser[2]?", sermon "+e.ser[2]:""}${e.ser[4]?" · "+esc(e.ser[4]):""}</p>`:""}`;
+  else if(e.t!=="hymn"&&e.text)body=`<div class="tx">${voiced(e.text,q)}</div>`;
+  const texts=new Set(u.map(x=>x.text));
+  return `<p>${cpBtn("e"+e.i,"text")}</p>${body}${texts.size>1&&e.t!=="hymn"&&e.t!=="sermon"?`<p class="who">Text as printed on ${short(e.date)}; wording varies between uses.</p>`:""}<div class="dates">${u.map(x=>`<a href="#sunday-${x.date}">${short(x.date)} · ${x.kind==="evening"?"evening":"morning"}${x.leader&&x.t!=="sermon"?" · "+esc(x.leader):x.t==="sermon"&&x.ser&&x.ser[4]?" · "+esc(x.ser[4]):""}</a>`).join("")}</div>`;
+}
+function resultsBlock(base,q,empty){
+  base=base.filter(e=>inDate(e.date));
+  const arr=base.filter(e=>!st.types.size||st.types.has(e.t)).sort((a,b)=>b.date.localeCompare(a.date)||a.svc-b.svc);
+  st.lastQ=q;
+  const opts=`<div class="copts">${dateFilter()}${st.mode==="cites"?`<label for="cs">Order</label><select id="cs"><option value="most"${st.csort==="most"?" selected":""}>Most used</option><option value="stale"${st.csort==="stale"?" selected":""}>Least recently used</option><option value="recent"${st.csort==="recent"?" selected":""}>Most recently used</option></select><label><input type="checkbox" id="old"${st.old?" checked":""}> Not used in the past 12 months</label>`:""}</div>`;
+  return {arr,html:`<div class="bar2">${usedAs(base)||"<span></span>"}${modeSwitch()}</div>${opts}${st.mode==="cites"?cites(arr,q):listMore(arr,q,empty)}`};
+}
+function results(){
+  const q=st.q.trim(),p=q?parsePassage(q):null;
+  const base=matchQuery(q,p);
+  const {arr,html}=resultsBlock(base,p?"":q,"Nothing found. Try a book and chapter, such as Psalm 103, or fewer words.");
+  const title=p?p.label:q?`“${q}”`:st.types.size?[...st.types].map(t=>T[t]).join(", "):"Every element";
+  const dl=dateLabel();
+  const what=(dl?dl+", ":"")+(st.types.size&&(p||q)?"in "+[...st.types].map(t=>T[t]).join(", "):p?"every element":q?"in any element":"most recent first");
+  return `<div class="row"><h2>${esc(title)}</h2><span class="count">${arr.length.toLocaleString()} ${arr.length===1?"use":"uses"}, ${esc(what)}</span></div>${html}`;
+}
+function browse(){
+  const cnt={};E.forEach(e=>{const seen=new Set();e.refs.forEach(r=>{if(!seen.has(r[0])){seen.add(r[0]);cnt[r[0]]=(cnt[r[0]]||0)+1}})});
+  const max=Math.max(...Object.values(cnt));
+  const tile=([o,n])=>{const c=cnt[o]||0,x=c?Math.round(10+75*Math.sqrt(c/max)):0;
+    return `<a class="bk${x>42?" hot":""}${c?"":" none"}" href="#book-${o}" style="${c?`background:color-mix(in srgb,var(--claret2) ${x}%,var(--tile))`:""}"><b>${esc(n)}</b><small>${c?c+(c===1?" use":" uses"):"—"}</small></a>`};
+  const recent=dates.slice(-8).reverse().map(d=>{const ser=svcByDate[d].map(i=>D.services[i].els.find(e=>e.t==="sermon")).filter(Boolean);
+    return `<a class="sun" href="#sunday-${d}"><time>${fmt(d)}</time>${ser.map(s=>`<b>${esc(s.title||s.ref)}</b><small>${esc(s.ref)}${s.ser&&s.ser[4]?" · "+esc(s.ser[4]):""}</small>`).join("")||"<b>Order of worship</b>"}</a>`}).join("");
+  return `<h2>The Scriptures in worship</h2><p class="lede">Every passage read, preached, prayed or sung back, by book. The darker the book, the more often it was used. Choose one to see each use.</p>
+  <p class="testament">Old Testament</p><div class="canon">${books.filter(b=>b[0]<=39).map(tile).join("")}</div>
+  <p class="testament">New Testament</p><div class="canon">${books.filter(b=>b[0]>39).map(tile).join("")}</div>
+  <section class="sec"><div class="row"><h2>Recent Sundays</h2><a class="btn" href="#sundays">All ${dates.length} Sundays</a></div><div class="recent">${recent}</div></section>`;
+}
+function bookView(o){
+  const name=byBook[o];if(!name)return browse();
+  const all=E.filter(e=>e.refs.some(r=>r[0]===o)&&inDate(e.date));
+  const uses=all.filter(e=>!st.types.size||st.types.has(e.t));
+  const per={};let top=0;
+  uses.forEach(e=>{const cs=new Set();e.refs.filter(r=>r[0]===o).forEach(r=>{for(let c=r[1];c<=r[3];c++)cs.add(c)});cs.forEach(c=>{per[c]=(per[c]||0)+1;top=Math.max(top,c)})});
+  const n=Math.max(top,...Object.keys(per).map(Number),1),mx=Math.max(1,...Object.values(per));
+  const bars=Array.from({length:n},(_,k)=>{const c=k+1,v=per[c]||0;return `<button type="button" data-ch="${c}" aria-pressed="${st.chap===c}" title="${esc(name)} ${c}: ${v} ${v===1?"use":"uses"}" aria-label="${esc(name)} chapter ${c}, ${v} uses"><i style="height:${v?Math.max(5,Math.sqrt(v/mx)*100):0}%"></i></button>`}).join("");
+  const inCh=e=>!st.chap||e.refs.some(r=>r[0]===o&&r[1]<=st.chap&&r[3]>=st.chap);
+  const {arr:shown,html:list}=resultsBlock(all.filter(inCh),"","No uses of this book in the archive yet.");
+  const pv=books.find(b=>b[0]===o-1),nx=books.find(b=>b[0]===o+1);
+  return `<div class="pager">${pv?`<a class="btn" href="#book-${pv[0]}">← ${esc(pv[1])}</a>`:"<span></span>"}${nx?`<a class="btn" href="#book-${nx[0]}">${esc(nx[1])} →</a>`:""}</div>
+  <div class="row"><h2>${esc(name)}${st.chap?" "+st.chap:""}</h2><span class="count">${shown.length} ${shown.length===1?"use":"uses"}${st.chap?` · <a href="#book-${o}" id="allch">all chapters</a>`:""}</span></div>
+  ${uses.length?`<div class="chap" role="group" aria-label="Uses by chapter">${bars}</div><div class="axis"><span>Chapter 1</span><span>Choose a chapter</span><span>${n}</span></div>`:""}
+  ${list}`;
+}
+function sundayView(d){
+  if(!svcByDate[d])return `<p class="empty">No order of worship for ${esc(d)}.</p>`;
+  const k=dates.indexOf(d),pv=dates[k-1],nx=dates[k+1];
+  const svcs=svcByDate[d].map(i=>[i,D.services[i]]).map(([i,s])=>`<section class="svc"><h3>${s[1]==="evening"?"Evening worship":s[1]==="morning"?"Morning worship":esc(churchDay(s[0]).n)+" service"}${s[2]?`<small>${esc(s[2])}</small>`:""}<button class="cp" type="button" data-cp="s${i}">Copy order of worship</button></h3>${s.els.map(el).join("")}</section>`).join("");
+  return `<div class="pager">${pv?`<a class="btn" href="#sunday-${pv}">← ${short(pv)}</a>`:"<span></span>"}${nx?`<a class="btn" href="#sunday-${nx}">${short(nx)} →</a>`:""}</div><div class="row"><h2>${fmt(d)}</h2></div><div class="order">${svcs}</div>`;
+}
+function el(e){
+  const right=e.t==="hymn"?(e.num?"Hymn "+esc(e.num):""):esc((e.t==="sermon"&&e.ser&&e.ser[4])||e.leader||"");
+  let body="";
+  if(e.t==="sermon")body=`${e.ser&&e.ser[0]?`<p class="who">${esc(titleCase(e.ser[0]))}${e.ser[2]?", sermon "+e.ser[2]:""}</p>`:""}${e.title?`<p class="ref">${esc(e.title)}</p>`:""}${e.ref?`<p class="ttl">${esc(e.ref)}</p>`:""}`;
+  else if(e.t==="hymn")body=e.title?`<p class="ttl">${esc(e.title)}</p>`:"";
+  else body=`${e.ref?`<p class="ref">${esc(e.ref)}</p>`:""}${e.title?`<p class="ttl">${esc(e.title)}</p>`:""}${e.text?`<div class="tx${e.text.length>520?" clip":""}">${voiced(e.text,"")}</div>${e.text.length>520?'<button class="more" type="button">Read all</button>':""}`:""}`;
+  return `<div class="el"><div class="h"><span>${esc(label(e.t,e.sub,e.head))}</span><span class="r"><span>${right}</span>${cpBtn("e"+e.i,label(e.t,e.sub,e.head))}</span></div>${body}</div>`;
+}
+function sundaysView(){
+  const ds=dates.filter(inDate);
+  const ys=[...new Set(ds.map(d=>d.slice(0,4)))].reverse();
+  const rows=y=>ds.filter(d=>d.startsWith(y)).reverse().map(d=>{const ss=svcByDate[d].map(i=>D.services[i]);
+    const cell=s=>{const m=s&&s.els.find(e=>e.t==="sermon");return m?`<div><b>${esc(m.title||m.ref)}</b><small>${esc(m.ref)}${m.ser&&m.ser[4]?" · "+esc(m.ser[4]):""}</small></div>`:"<div></div>"};
+    return `<a class="sl" href="#sunday-${d}"><time>${short(d)}</time>${cell(ss.find(s=>s[1]!=="evening"))}${cell(ss.find(s=>s[1]==="evening"))}</a>`}).join("");
+  return `<div class="row"><h2>Every Sunday</h2><span class="count">${ds.length} Sundays${dateLabel()?" in "+esc(dateLabel()):""} · morning and evening sermons</span></div><div class="copts">${dateFilter()}</div><div class="years">${ys.map(y=>`<a class="btn" href="#y${y}">${y}</a>`).join("")}</div>${ys.map(y=>`<div class="yr" id="y${y}"><h3>${y}</h3>${rows(y)}</div>`).join("")}`;
+}
+function hymnKey(e){return (e.title||"").toLowerCase().replace(/\[.*?\]|\(.*?\)/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
+function hymnsView(){
+  const g={};E.filter(e=>e.t==="hymn"&&e.title&&inDate(e.date)).forEach(e=>{const k=hymnKey(e);if(!k)return;(g[k]??={title:e.title,nums:new Set(),uses:[]}).uses.push(e);if(e.num)g[k].nums.add(e.num)});
+  let arr=Object.values(g);const q=st.hq.trim().toLowerCase();
+  if(q)arr=arr.filter(h=>h.title.toLowerCase().includes(q)||[...h.nums].some(n=>n===q.replace("#","")));
+  arr.sort((a,b)=>b.uses.length-a.uses.length||a.title.localeCompare(b.title));
+  const mx=Math.max(1,...arr.map(h=>h.uses.length));
+  return `<div class="row"><h2>Hymns and psalms</h2><span class="count">${Object.keys(g).length} songs, sung ${E.filter(e=>e.t==="hymn"&&inDate(e.date)).length.toLocaleString()} times${dateLabel()?" in "+esc(dateLabel()):""}</span></div><div class="copts">${dateFilter()}</div>
+  <div class="tools"><label for="hq" hidden>Find a hymn</label><input id="hq" type="search" placeholder="Find a hymn by title or number" value="${esc(st.hq)}"></div>
+  ${arr.slice(0,st.shown*4).map((h,i)=>`<div class="hy"><div><button type="button" data-h="${i}" aria-expanded="false">${esc(h.title)}</button><small>${h.nums.size?"Hymn "+[...h.nums].map(esc).join(", "):""}${h.nums.size?" · ":""}last sung ${short(h.uses.map(u=>u.date).sort().at(-1))}</small></div><div class="bar" style="width:${h.uses.length/mx*100}%"></div><span class="n">${h.uses.length}</span><div class="dates" hidden>${h.uses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(u=>`<a href="#sunday-${u.date}">${short(u.date)} · ${u.kind==="evening"?"evening":"morning"}</a>`).join("")}</div></div>`).join("")||'<p class="empty">No hymn by that name.</p>'}
+  ${arr.length>st.shown*4?`<p class="center"><button class="btn" id="more" type="button">Show more hymns</button></p>`:""}`;
+}
+function sermonsView(){
+  const ss=E.filter(e=>e.t==="sermon"&&inDate(e.date));const preachers=[...new Set(ss.map(s=>s.ser&&s.ser[4]).filter(Boolean))].sort();
+  const g=new Map();ss.filter(s=>!st.pr||(s.ser&&s.ser[4])===st.pr).forEach(s=>{const k=(s.ser&&s.ser[0])||"Single sermons";if(!g.has(k))g.set(k,[]);g.get(k).push(s)});
+  const groups=[...g.entries()].sort((a,b)=>(a[0]==="Single sermons")-(b[0]==="Single sermons")||b[1].map(x=>x.date).sort().at(-1).localeCompare(a[1].map(x=>x.date).sort().at(-1)));
+  return `<div class="row"><h2>Sermons</h2><span class="count">${ss.length} sermons in ${g.size} series</span></div>
+  <div class="copts">${dateFilter()}</div><div class="tools"><label for="pr" hidden>Preacher</label><select id="pr"><option value="">Every preacher</option>${preachers.map(p=>`<option${p===st.pr?" selected":""}>${esc(p)}</option>`).join("")}</select></div>
+  ${groups.map(([k,arr])=>{arr.sort((a,b)=>a.date.localeCompare(b.date));const note=arr.find(a=>a.ser&&a.ser[1]);
+    return `<section class="ser"><h3>${esc(titleCase(k))}</h3><p class="note">${note?esc(note.ser[1])+" · ":""}${arr.length} ${arr.length===1?"sermon":"sermons"}</p>${arr.map(s=>`<a class="sr" href="#sunday-${s.date}"><span class="no">${s.ser&&s.ser[2]?s.ser[2]:""}</span><time>${short(s.date)}</time><b>${esc(s.title||s.ref)}</b><span>${esc(s.ref)}</span></a>`).join("")}</section>`}).join("")}`;
+}
+
+/* routing */
+let route="browse";
+function render(keepScroll){
+  const h=location.hash.slice(1)||"browse";
+  route=st.q.trim()||h==="search"?"search":h;
+  const v=$("#view");
+  if(route==="search")v.innerHTML=results();
+  else if(h.startsWith("book-"))v.innerHTML=bookView(+h.slice(5));
+  else if(h.startsWith("sunday-"))v.innerHTML=sundayView(h.slice(7));
+  else if(h==="sundays"||/^y\d{4}$/.test(h))v.innerHTML=sundaysView();
+  else if(h==="hymns")v.innerHTML=hymnsView();
+  else if(h==="sermons")v.innerHTML=sermonsView();
+  else v.innerHTML=browse();
+  const tab=route==="search"?"":h.startsWith("sunday")||/^y\d{4}$/.test(h)?"sundays":h.startsWith("book")?"browse":h.startsWith("year")?"year":h;
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(/^y\d{4}$/.test(h)){const t=document.getElementById(h);t&&t.scrollIntoView()}
+  else if(!keepScroll&&route!=="search")window.scrollTo(0,0);
+}
+let tm;
+$("#q").addEventListener("input",e=>{st.q=e.target.value;st.shown=30;st.allT.clear();$("#sbox").classList.toggle("has",!!st.q);clearTimeout(tm);tm=setTimeout(()=>render(true),140)});
+$("#clr").addEventListener("click",()=>{st.q="";$("#q").value="";$("#sbox").classList.remove("has");$("#q").focus();render(true)});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const t=b.dataset.t;st.types.has(t)?st.types.delete(t):st.types.add(t);st.shown=30;
+  b.setAttribute("aria-pressed",st.types.has(t));saveTypes();
+  const h=location.hash.slice(1);if(h.startsWith("book-")||h==="search"||st.q.trim())render(true);else location.hash="search"});
+$("#view").addEventListener("click",e=>{
+  const m=e.target.closest(".more");if(m){const tx=m.previousElementSibling;tx.classList.toggle("clip");m.textContent=tx.classList.contains("clip")?"Read all":"Show less";return}
+  if(e.target.id==="more"){st.shown+=30;render(true);return}
+  const ch=e.target.closest("[data-ch]");if(ch){const c=+ch.dataset.ch;st.chap=st.chap===c?0:c;st.shown=30;render(true);return}
+  if(e.target.id==="allch"){e.preventDefault();st.chap=0;render(true);return}
+  const cp=e.target.closest("[data-cp]");if(cp){const k=cp.dataset.cp,txt=k[0]==="s"?svcText(D.services[+k.slice(1)]):elText(E[+k.slice(1)]),was=cp.textContent;
+    const done=ok=>{cp.textContent=ok?"Copied":"Copy failed";cp.classList.toggle("ok",ok);setTimeout(()=>{cp.textContent=was;cp.classList.remove("ok")},1600)};
+    try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(_){done(false)}return}
+  if(e.target.id==="fclr"){st.fy=st.fm="";try{localStorage.removeItem("wa.fy");localStorage.removeItem("wa.fm")}catch(_){}render(true);return}
+  const ut=e.target.closest("[data-ut]");if(ut){const t=ut.dataset.ut;st.types.has(t)?st.types.delete(t):st.types.add(t);st.shown=30;saveTypes();chips();render(true);return}
+  const md=e.target.closest("[data-mode]");if(md){st.mode=md.dataset.mode;try{localStorage.setItem("wa.view",st.mode)}catch(_){}render(true);return}
+  const at=e.target.closest("[data-allt]");if(at){st.allT.add(at.dataset.allt);render(true);return}
+  const ci=e.target.closest("[data-ci]");if(ci){const id=+ci.dataset.ci,box=document.getElementById("ci"+id),open=box.hidden;
+    if(open&&!box.innerHTML)box.innerHTML=useDetail(st.cg[id],st.lastQ);box.hidden=!open;ci.setAttribute("aria-expanded",open);ci.querySelector("i").textContent=open?"−":"+";return}
+  const hb=e.target.closest("[data-h]");if(hb){const d=hb.closest(".hy").querySelector(".dates");d.hidden=!d.hidden;hb.setAttribute("aria-expanded",!d.hidden)}
+});
+$("#view").addEventListener("input",e=>{if(e.target.id==="hq"){st.hq=e.target.value;const pos=e.target.selectionStart;render(true);const n=$("#hq");n.focus();n.setSelectionRange(pos,pos)}});
+$("#view").addEventListener("change",e=>{const id=e.target.id;
+  if(id==="pr"){st.pr=e.target.value;render(true)}
+  if(id==="cs"){st.csort=e.target.value;try{localStorage.setItem("wa.csort",st.csort)}catch(_){}render(true)}
+  if(id==="fy"||id==="fm"){st[id]=e.target.value;st.shown=30;try{localStorage.setItem("wa."+id,st[id])}catch(_){}render(true)}
+  if(id==="old"){st.old=e.target.checked;try{localStorage.setItem("wa.old",st.old?"1":"0")}catch(_){}render(true)}});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);
+  if(st.q&&h!=="search"){st.q="";$("#q").value="";$("#sbox").classList.remove("has")}
+  if(!h.startsWith("book-"))st.chap=0;st.cday="";st.shown=30;st.allT.clear();render()});
+
+(async()=>{
+  try{
+    const r=await fetch("/worship/data.json");const rd=r.body.getReader();const parts=[];let got=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("#load").textContent=`Opening the archive… ${Math.round(got/1024)} KB`}
+    const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+    D=JSON.parse(new TextDecoder().decode(buf));prep();chips();render();
+  }catch(err){$("#view").innerHTML=`<p class="empty">The archive could not be opened (${esc(err.message)}).</p>`}
+})();
+}
+</script>
+</body>
+</html>
