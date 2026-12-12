@@ -339,7 +339,9 @@ function modeSwitch(){return `<div class="mode" role="group" aria-label="Show re
 function citeKey(e){
   if(e.t==="hymn")return "h:"+(hymnKey(e)||e.num||"");
   if(e.t==="sermon")return "s:"+(e.title||e.ref).toLowerCase();
-  return "r:"+(e.ref||e.title||e.text.slice(0,80)).toLowerCase().replace(/\s+/g," ");
+  // group by the parsed passage, so "Numbers 6:24-26", "Numbers 6:24–26" and "Num. 6:24-26" are one citation
+  if(e.refs.length)return "p:"+e.refs.map(r=>r.join(".")).join(";");
+  return "r:"+(e.ref||e.title||e.text.slice(0,80)).toLowerCase().replace(/[\u2010-\u2015]/g,"-").replace(/\s+/g," ");
 }
 function cites(arr,q){
   if(!arr.length)return `<p class="empty">Nothing found. Try a book and chapter, such as Psalm 103, or fewer words.</p>`;
