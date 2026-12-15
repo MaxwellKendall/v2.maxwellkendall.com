@@ -17,17 +17,9 @@ export const Navigation = () => {
           <Link href="/about" className={linkClass}>
             About
           </Link>
-          <a
-            href={links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
+          <Link href="/resume" className={linkClass}>
             Resume
-            <span aria-hidden className="ml-0.5 text-subtle">
-              ↗
-            </span>
-          </a>
+          </Link>
           <a href={links.email} className={linkClass}>
             Contact
           </a>
