@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pushes an updated resume PDF to the S3 bucket resume.maxwellkendall.com serves from.
 #
-# Source of truth is resume/resume.html. Edit it, then:
+# Source of truth is resume/resume.yaml. Edit it, then:
 #   npm run build-resume    # renders resume/maxwell_kendall_resume.pdf
 #   npm run update-resume   # uploads it
 #
