@@ -69,3 +69,14 @@ every connection, rotate `MCP_AUTH_SECRET`.**
 
 Preview URLs open only if you can view the project's preview deployments. With
 Vercel's default deployment protection, that means being signed in to Vercel.
+
+## Resume
+
+The resume at resume.maxwellkendall.com is defined in `resume/resume.yaml`
+(text fields take `**bold**` and `[links](url)`) and styled by `resume/resume.css`.
+`npm run build-resume -- --html-only` writes `resume/resume.html` to preview in a browser. Then:
+
+```bash
+npm run build-resume    # renders resume/maxwell_kendall_resume.pdf with your local Chrome
+npm run update-resume   # uploads the PDF to S3 and clears the CloudFront cache (needs AWS credentials)
+```

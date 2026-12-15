@@ -1,0 +1,118 @@
+# Source of truth for the resume.
+#   npm run build-resume    renders resume/maxwell_kendall_resume.pdf
+#   npm run update-resume   uploads it to resume.maxwellkendall.com
+#
+# Text fields accept **bold** and [links](https://example.com).
+
+name: Maxwell Kendall
+title: Staff Software Engineer
+
+contact:
+  - "[maxwellnkendall@gmail.com](mailto:maxwellnkendall@gmail.com)"
+  - "[maxwellkendall.com](https://maxwellkendall.com) · [linktr.ee/maxwellkendall](https://linktr.ee/maxwellkendall)"
+  - Eastern Time (EST)
+
+summary: >-
+  Product-focused software engineer with **9+ years of experience** delivering
+  scalable, measurable, and testable production applications across the full
+  stack (client, server, worker, render engine), with a strong commitment to
+  humility, growth, mentorship, and team success.
+
+skills:
+  - name: Programming
+    items: Node, TypeScript, React, WebSockets, async workloads, AI agents and evaluation
+  - name: Communication
+    items: >-
+      Asynchronous, cross-functional communication, roadmap refinement and
+      estimation, RFC authorship, internal documentation, code review, mentorship
+
+experience:
+  - company: Mural
+    url: https://mural.co/
+    dates: 06/2021 – Present
+    roles:
+      - title: Staff Software Engineer
+        dates: 09/2023 – Present
+        highlights:
+          - >-
+            Architected an **AI workflow** supporting Fortune 100 clients,
+            including Coca-Cola, combining proprietary data sources with
+            real-time web search to generate account research.
+          - >-
+            Designed an **evaluation harness** enabling non-technical users to
+            rapidly iterate on prompts with confidence against regressions,
+            scoring tool-calling accuracy, relevance, prompt adherence, and
+            other dimensions.
+          - Built an **AI agent** with custom tool calling and MCP integration.
+          - >-
+            Shipped [Profile Cards](https://support.mural.co/s/article/Profile-cards),
+            the company’s first paid/premium widget and the first new widget
+            added to the render engine in several years. Its technical
+            documentation became the template for 3 widgets shipped the
+            following year, **accelerating delivery company-wide**.
+          - >-
+            Mentored and shared knowledge with engineers across the company,
+            contributing to a strong engineering culture.
+      - title: Senior Software Engineer
+        dates: 06/2021 – 08/2023
+        highlights:
+          - >-
+            Led, monitored, and supported the
+            [**Theta Lake integration**](https://www.uctoday.com/collaboration/theta-lake-launches-first-compliance-solution-for-mural/),
+            unlocking data archiving for customers in our ICP: **$2M+ ARR**.
+          - Developed, monitored, and supported **Data Residency**, capturing **$10M+ ARR**.
+          - Developed **BYOK** and **eDiscovery** features, each projecting **$4M+ ARR**.
+          - >-
+            Developed **Canvas Widget Reactions**, with a confirmed **2x
+            engagement** lift overnight from UX enhancements, tracked through
+            new Databricks + Tableau dashboards.
+          - Led the **Data Deletion** project, protecting against litigation from churned customers.
+          - >-
+            Authored **RFCs and internal documentation** informing
+            executive-level roadmap assessments and VP of Engineering process
+            improvements.
+
+  - company: Booz Allen Hamilton
+    url: https://www.boozallen.com/
+    dates: 06/2015 – 05/2021
+    roles:
+      - title: Lead Full Stack Developer, [USAspending.gov](https://usaspending.gov)
+        dates: 01/2021 – 05/2021
+        highlights:
+          - Led the **home page redesign** during the traffic spike from COVID spending.
+          - >-
+            Led **SEO improvements** for a single-page app, using AWS Lambda to
+            surface **300K+ previously unindexed pages**.
+      - title: Full Stack Developer, [Recreation.gov](https://recreation.gov) + [USAspending.gov](https://usaspending.gov)
+        dates: 02/2017 – 01/2021
+        highlights:
+          - Led creation of a **UI component library** using Storybook, React, and webpack.
+          - >-
+            Developed many features using AWS, Redux, React, d3.js, Jest, Mocha,
+            React Testing Library, Go, PostgreSQL, and Python.
+      - title: Production Operations Analyst
+        dates: 06/2015 – 02/2017
+        highlights:
+          - >-
+            Collaborated with DBAs, Linux admins, and internal stakeholders to
+            support a mission-critical web application for the Department of
+            Veterans Affairs, troubleshooting regressions in SQL alongside
+            software engineers.
+
+  - company: Benefitfocus
+    url: https://www.benefitfocus.com/
+    dates: 06/2014 – 05/2015
+    roles:
+      - title: Application Analyst
+        highlights:
+          - Tier I and II support for users of a SaaS product with technical issues.
+
+education:
+  heading: Education & Teaching
+  entries:
+    - title: "**B.A., English** · Coastal Carolina University"
+    - title: "**Instructor and Mentor** · Great Learning Full Stack Development Course"
+      highlights:
+        - >-
+          Recorded curriculum on MongoDB, Node, Express, JavaScript, Mocha, and
+          CSS, and lectured and mentored students in a weekly live webinar.

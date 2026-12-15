@@ -10,6 +10,7 @@
     "lint": "next lint",
     "deploy": "npx vercel",
     "deploy:prod": "npx vercel --prod",
+    "build-resume": "node scripts/build-resume.mjs",
     "update-resume": "bash scripts/update-resume.sh",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -33,6 +34,7 @@
     "rehype-highlight": "^7.0.1",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.0",
+    "yaml": "^2.9.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
