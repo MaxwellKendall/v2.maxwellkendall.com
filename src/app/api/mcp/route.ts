@@ -3,6 +3,8 @@ import { createMcpHandler, withMcpAuth } from 'mcp-handler';
 import type { AuthInfo } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { getBlogPosts } from '@/lib/blog-utils';
+import { blobStore } from '@/lib/factory-report/blob-store';
+import { readFactoryReport } from '@/lib/factory-report/report';
 import { issuerFor, resourceFor } from '@/lib/oauth/clients';
 import { SCOPE, SessionClaims, isAllowedUser, verify } from '@/lib/oauth/tokens';
 import {
@@ -145,6 +147,17 @@ const handler = createMcpHandler(
         annotations: { destructiveHint: true },
       },
       safely(({ slug }: z.infer<typeof slugInput>) => discardPreview(slug))
+    );
+
+    server.registerTool(
+      'factory_report',
+      {
+        title: 'Factory report',
+        description:
+          'Read the factory’s latest status report: what ran, landed and failed over the last 1, 4, 8 and 24 hours, what is running now, and current problems. Returns {"generatedAt": null} before the first report.',
+        annotations: { readOnlyHint: true },
+      },
+      safely(() => readFactoryReport(blobStore))
     );
 
     server.registerTool(

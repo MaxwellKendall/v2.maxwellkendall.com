@@ -26,6 +26,7 @@ Vercel's normal deploys take it from there.
 | `publish_post` | Land the previewed file on `main` as one `[post] <title>` commit, then delete the branch |
 | `discard_preview` | Delete a preview branch |
 | `unpublish_post` | Delete a post's file on `main` |
+| `factory_report` | Read the factory's latest status report (see below) |
 
 Nothing reaches `main` without a preview first, and repeated preview edits are
 squashed into a single commit when published. Replacing an existing post
@@ -59,6 +60,8 @@ every connection, rotate `MCP_AUTH_SECRET`.**
    | `GITHUB_OAUTH_CLIENT_SECRET` | From step 1 |
    | `GITHUB_TOKEN` | From step 2 |
    | `GITHUB_REPO` | Optional, defaults to `MaxwellKendall/v2.maxwellkendall.com` |
+   | `BLOB_READ_WRITE_TOKEN` | Set by Vercel when the private Blob store is connected to the project |
+   | `FACTORY_REPORT_SECRET` | Output of `openssl rand -hex 32`; the factory sends it as a bearer token |
 
 4. **Connect Claude.** In claude.ai or the desktop app: Settings → Connectors →
    Add custom connector → `https://<production-domain>/api/mcp`. In Claude Code:
@@ -69,6 +72,16 @@ every connection, rotate `MCP_AUTH_SECRET`.**
 
 Preview URLs open only if you can view the project's preview deployments. With
 Vercel's default deployment protection, that means being signed in to Vercel.
+
+## Factory report
+
+The factory posts its hourly status report to `POST /api/factory/report` with
+`Authorization: Bearer $FACTORY_REPORT_SECRET`. Each post overwrites one file,
+`factory/last-24h.json`, in a **private** Vercel Blob store, and the
+`factory_report` MCP tool reads it back, behind the same sign-in as the other
+tools. Bodies over 100 KB get 413, the wrong shape 400, a wrong or missing
+secret 401. The shape is checked in `src/lib/factory-report/report.ts`.
+Report data is never committed here or served from a public page.
 
 ## Resume
 

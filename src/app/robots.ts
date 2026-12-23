@@ -16,9 +16,9 @@ const AI_CRAWLERS = [
   'CCBot',
 ];
 
-// The OAuth and MCP endpoints are machinery, not content, and /blog-md/ is
+// The OAuth, MCP and factory report endpoints are machinery, not content, and /blog-md/ is
 // the internal path behind each post's /blog/<slug>.md copy
-const PRIVATE_PATHS = ['/oauth/', '/api/mcp', '/blog-md/'];
+const PRIVATE_PATHS = ['/oauth/', '/api/mcp', '/api/factory/', '/blog-md/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {

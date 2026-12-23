@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
+    "@vercel/blob": "3.0.1",
     "@vercel/og": "^0.6.4",
     "date-fns": "^4.1.0",
     "fast-xml-parser": "^5.12.1",
